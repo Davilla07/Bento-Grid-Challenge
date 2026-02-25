@@ -24,8 +24,8 @@ Esta é uma solução para o [desafio Bento Grid do Frontend Mentor](https://www
 
 ### Links
 
-- URL da solução: [https://github.com/Davilla07/product-preview-card](https://github.com/Davilla07/product-preview-card)
-- URL do site ao vivo: [https://davilla07.github.io/product-preview-card](https://davilla07.github.io/product-preview-card)
+- URL da solução: [https://github.com/Davilla07/Bento-Grid-Challenge.git](https://github.com/Davilla07/Bento-Grid-Challenge.git)
+- URL do site ao vivo: [https://davilla07.github.io/Bento-Grid-Challenge/](https://davilla07.github.io/Bento-Grid-Challenge/)
 
 ## Meu processo
 
