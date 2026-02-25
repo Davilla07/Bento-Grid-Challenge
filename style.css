@@ -294,6 +294,23 @@ body {
 }
 
 /* =========================
+   10) Footer Atribuição
+   =========================
+*/
+
+.attribution {
+  text-align: center;
+}
+
+.attribution a {
+  color: hsl(224, 10%, 45%);
+}
+
+.attribution a:hover {
+  text-decoration: none;
+}
+
+/* =========================
    10) Desktop layout (Grid Areas)
    ========================= */
 @media (min-width: 900px) {
