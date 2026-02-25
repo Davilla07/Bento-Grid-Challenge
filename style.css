@@ -1,0 +1,380 @@
+/* =========================
+   1) Reset / Base
+   ========================= */
+
+/* box-sizing em tudo -> width/height ficam previsíveis com padding/border */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* opcional como base: garante que a página pode ocupar 100% de altura */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  background: hsl(214, 17%, 92%);
+  color: hsl(0, 0%, 7%);
+}
+
+/* =========================
+   2) Tokens (variáveis)
+   ========================= */
+:root {
+  /* Paleta (igual ao design do Frontend Mentor) */
+  --purple-100: hsl(254, 88%, 90%);
+  --purple-500: hsl(256, 67%, 59%);
+  --yellow-100: hsl(31, 66%, 93%);
+  --yellow-500: hsl(39, 100%, 71%);
+  --white: hsl(0, 0%, 100%);
+  --black: hsl(0, 0%, 7%);
+
+  --radius: 0.75rem;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+
+  /* largura máxima do layout (desktop) */
+  --container-w: 1440px;
+}
+
+/* =========================
+   3) Estrutura da página
+   ========================= */
+.page__main {
+  /* respiro geral ao redor do bento */
+  padding: var(--space-3) var(--space-2);
+}
+
+/* =========================
+   4) Bento grid container
+   ========================= */
+.bento {
+  /*
+    container responsivo:
+    - no desktop: max 1440px
+    - no mobile: 100%
+  */
+  width: min(var(--container-w), 100%);
+
+  margin-inline: auto; /* centraliza horizontalmente */
+
+  display: grid; /* já nasce grid (mobile-first) */
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "hero"
+    "platforms"
+    "consistent"
+    "schedule"
+    "followers"
+    "growth"
+    "create"
+    "ai";
+
+  gap: var(--space-2); /* espaço consistente entre cards */
+}
+
+.card--hero {
+  grid-area: hero;
+}
+.card--platforms {
+  grid-area: platforms;
+}
+.card--consistent {
+  grid-area: consistent;
+}
+.card--schedule {
+  grid-area: schedule;
+}
+.card--followers {
+  grid-area: followers;
+}
+.card--growth {
+  grid-area: growth;
+}
+.card--create {
+  grid-area: create;
+}
+.card--ai {
+  grid-area: ai;
+}
+
+/* =========================
+   5) Card (componente base)
+   ========================= */
+.card {
+  --pad: var(--space-3);
+  --content-gap: var(--space-2);
+  border-radius: var(--radius);
+  overflow: hidden; /* mantém “vazamentos” de imagem dentro do radius */
+  padding: var(--pad);
+  background: var(--white);
+}
+
+.card--text-white {
+  color: var(--white);
+}
+
+.card--bg-purple-500 {
+  background: var(--purple-500);
+}
+.card--bg-purple-100 {
+  background: var(--purple-100);
+}
+.card--bg-yellow-100 {
+  background: var(--yellow-100);
+}
+.card--bg-yellow-500 {
+  background: var(--yellow-500);
+}
+.card--bg-white {
+  background: var(--white);
+}
+
+.card--hero {
+  --pad: var(--space-4);
+  --content-gap: var(--space-1);
+}
+
+.card--schedule {
+  --pad: var(--space-3);
+  --content-gap: var(--space-2);
+}
+
+.card--consistent {
+  --pad: var(--space-2);
+  --content-gap: 0;
+}
+
+.card--platforms {
+  --pad: var(--space-2);
+}
+
+/* =========================
+   6) Layout interno dos cards
+   ========================= */
+
+/*
+  Alguns cards precisam empilhar blocos (imagem + conteúdo) com gap previsível.
+  Ao invés de margin-top no conteúdo, usei card__stack (grid simples).
+*/
+.card__stack {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+}
+
+/* alinhamento central (hero) */
+.card__content--center {
+  align-items: center;
+  text-align: center;
+}
+
+/* alinhamento à esquerda (a maioria dos cards) */
+.card__content--left {
+  align-items: flex-start;
+  text-align: left;
+}
+
+/*
+  followers tem um comportamento especial:
+  - mobile: coluna
+  - desktop: linha (feito no media query)
+*/
+.card__content--followers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  text-align: center;
+}
+
+/* =========================
+   7) Tipografia (BEM)
+   ========================= */
+.card__title {
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.card__title--hero {
+  font-size: clamp(2.3rem, 5vw + 2.1rem, 3.4rem);
+  line-height: 0.9;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.card__title--lg {
+  font-size: clamp(2rem, 2vw + 1rem, 2.6rem);
+  line-height: 0.9;
+}
+
+.card__title--md {
+  font-size: clamp(1.1rem, 2vw + 1rem, 1.75rem);
+  line-height: 0.9;
+}
+
+.card__title--followers {
+  font-size: clamp(1.7rem, 1.2vw + 1.1rem, 2.2rem);
+  line-height: 1;
+}
+
+.card__text {
+  margin: 0;
+  font-size: clamp(1rem, 2vw + 1rem, 1.125rem);
+  line-height: 1.4;
+  opacity: 0.95;
+  letter-spacing: 0.05rem;
+  font-weight: 400;
+}
+
+.card__metric {
+  margin: 0;
+  font-size: clamp(2.8rem, 2.2vw + 1.6rem, 3.6rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* =========================
+   8) Imagens
+   ========================= */
+.card__img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.card__img--sm {
+  width: 10rem;
+}
+.card__img--md {
+  width: 15rem;
+}
+.card__img--lg {
+  width: 19rem;
+}
+.card__img--stars {
+  width: 12rem;
+}
+
+.card__img--consistent {
+  width: 12rem;
+  transform: translateY(28px); /* desce a imagem (efeito do design) */
+}
+
+.card__img--schedule {
+  width: 24rem;
+}
+
+/* =========================
+   9) Utilities mínimas
+   =========================
+*/
+.u-text-yellow {
+  color: var(--yellow-500);
+}
+.u-text-purple {
+  color: var(--purple-500);
+}
+.u-italic {
+  font-style: italic;
+}
+
+/* =========================
+   10) Desktop layout (Grid Areas)
+   ========================= */
+@media (min-width: 900px) {
+  .bento {
+    grid-template-columns: repeat(4, 1fr);
+
+    width: min(1440px, 100%);
+
+    gap: 1.5rem;
+
+    grid-template-areas:
+      "create hero hero schedule"
+      "create hero hero schedule"
+      "create hero hero schedule"
+      "create hero hero schedule"
+      "create platforms consistent schedule"
+      "ai platforms consistent schedule"
+      "ai platforms consistent schedule"
+      "ai growth followers followers"
+      "ai growth followers followers"
+      "ai growth followers followers";
+
+    align-items: stretch;
+  }
+
+  /* Pequenos ajustes de ritmo interno no desktop (pontuais, não “remendos”) */
+
+  .card--hero {
+    padding: var(--space-4);
+  }
+
+  .card--consistent {
+    padding-bottom: 0;
+  }
+
+  .card__content--followers {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .card--schedule .card__content {
+    gap: var(--space-4);
+    text-align: left;
+  }
+
+  .card--growth .card__content {
+    gap: var(--space-1);
+  }
+
+  .card--followers .card__content {
+    text-align: left;
+  }
+
+  .card--ai .card__content {
+    --content-gap: 4rem;
+  }
+
+  .card--followers .card__img--md {
+    width: 14rem;
+  }
+  .card--ai .card__img--sm {
+    width: 14rem;
+  }
+  .card--create .card__img--sm {
+    width: 14rem;
+  }
+
+  .card--create .card__title {
+    font-size: clamp(1.5rem, 2vw + 1rem, 2.75rem);
+  }
+
+  .card--platforms .card__title {
+    font-size: clamp(1.5rem, 4vw + 1rem, 2.75rem);
+  }
+
+  .card--consistent img {
+    transform: translateY(3rem);
+  }
+
+  .card--schedule .card__img--schedule {
+    transform: translateX(3rem);
+  }
+}
