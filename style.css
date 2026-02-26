@@ -2,14 +2,12 @@
    1) Reset / Base
    ========================= */
 
-/* box-sizing em tudo -> width/height ficam previsíveis com padding/border */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* opcional como base: garante que a página pode ocupar 100% de altura */
 html,
 body {
   height: 100%;
@@ -26,7 +24,6 @@ body {
    2) Tokens (variáveis)
    ========================= */
 :root {
-  /* Paleta (igual ao design do Frontend Mentor) */
   --purple-100: hsl(254, 88%, 90%);
   --purple-500: hsl(256, 67%, 59%);
   --yellow-100: hsl(31, 66%, 93%);
@@ -41,7 +38,6 @@ body {
   --space-3: 1.5rem;
   --space-4: 2rem;
 
-  /* largura máxima do layout (desktop) */
   --container-w: 1440px;
 }
 
@@ -49,7 +45,6 @@ body {
    3) Estrutura da página
    ========================= */
 .page__main {
-  /* respiro geral ao redor do bento */
   padding: var(--space-3) var(--space-2);
 }
 
@@ -57,16 +52,11 @@ body {
    4) Bento grid container
    ========================= */
 .bento {
-  /*
-    container responsivo:
-    - no desktop: max 1440px
-    - no mobile: 100%
-  */
   width: min(var(--container-w), 100%);
 
-  margin-inline: auto; /* centraliza horizontalmente */
+  margin-inline: auto; 
 
-  display: grid; /* já nasce grid (mobile-first) */
+  display: grid;
   grid-template-columns: 1fr;
   grid-template-areas:
     "hero"
@@ -78,7 +68,7 @@ body {
     "create"
     "ai";
 
-  gap: var(--space-2); /* espaço consistente entre cards */
+  gap: var(--space-2); 
 }
 
 .card--hero {
@@ -113,7 +103,7 @@ body {
   --pad: var(--space-3);
   --content-gap: var(--space-2);
   border-radius: var(--radius);
-  overflow: hidden; /* mantém “vazamentos” de imagem dentro do radius */
+  overflow: hidden;
   padding: var(--pad);
   background: var(--white);
 }
@@ -160,11 +150,6 @@ body {
 /* =========================
    6) Layout interno dos cards
    ========================= */
-
-/*
-  Alguns cards precisam empilhar blocos (imagem + conteúdo) com gap previsível.
-  Ao invés de margin-top no conteúdo, usei card__stack (grid simples).
-*/
 .card__stack {
   display: grid;
   gap: var(--space-1);
@@ -176,23 +161,16 @@ body {
   gap: var(--content-gap);
 }
 
-/* alinhamento central (hero) */
 .card__content--center {
   align-items: center;
   text-align: center;
 }
 
-/* alinhamento à esquerda (a maioria dos cards) */
 .card__content--left {
   align-items: flex-start;
   text-align: left;
 }
 
-/*
-  followers tem um comportamento especial:
-  - mobile: coluna
-  - desktop: linha (feito no media query)
-*/
 .card__content--followers {
   display: flex;
   flex-direction: column;
@@ -272,7 +250,7 @@ body {
 
 .card__img--consistent {
   width: 12rem;
-  transform: translateY(28px); /* desce a imagem (efeito do design) */
+  transform: translateY(28px);
 }
 
 .card__img--schedule {
@@ -335,8 +313,6 @@ body {
 
     align-items: stretch;
   }
-
-  /* Pequenos ajustes de ritmo interno no desktop (pontuais, não “remendos”) */
 
   .card--hero {
     padding: var(--space-4);
